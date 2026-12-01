@@ -181,6 +181,14 @@
       "monitored": false,
       "domains": ["smashingmagazine.com"],
       "aliases": []
+    },
+    {
+      "id": "ux-magazine",
+      "name": "UX Magazine",
+      "url": "https://uxmag.com/",
+      "monitored": false,
+      "domains": ["uxmag.com"],
+      "aliases": []
     }
   ]
 }
