@@ -52,6 +52,9 @@ TITLE_LINK_RE = re.compile(r"^\[(.+?)\]\((\S+?)\)\s*[—–-]\s*(.+)$")
 SOURCE_LINK_RE = re.compile(
     r"^\s*[—–-]\s*\[([^\]]+)\]\((\S+?)\)\s*(?:\*\(([^)]*)\)\*)?\s*$"
 )
+# Format E: **Source — [Title](url)** *(date)*
+SOURCE_TITLE_LINK_RE = re.compile(r"^(.+?)\s+[—–]\s+\[(.+?)\]\((\S+?)\)$")
+TRAILING_DATE_RE = re.compile(r"^\s*\*\(([^)]*)\)\*\s*$")
 READ_LINK_RE = re.compile(r"\(\[[^\]]*\]\((\S+?)\)\)\s*$")
 ITALIC_NOTE_RE = re.compile(r"^\*\((.+)\)\*$")
 
@@ -306,6 +309,18 @@ def _parse_entry_head(bold: str, rest: str) -> dict | None:
             "url": url,
             "published_raw": published,
             "parse_format": "D",
+        }
+
+    source_titled = SOURCE_TITLE_LINK_RE.match(bold.strip())
+    if source_titled:  # format E — the source leads, the link wraps the title
+        source, title, url = source_titled.groups()
+        date = TRAILING_DATE_RE.match(rest)
+        return {
+            "title": _strip_quotes(title),
+            "source": source.strip(),
+            "url": url,
+            "published_raw": date.group(1).strip() if date else None,
+            "parse_format": "E",
         }
 
     if rest.strip() in ("", ":"):  # format C — url lives in the summary
