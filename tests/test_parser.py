@@ -69,6 +69,14 @@ class ParserTest(unittest.TestCase):
             "https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/")
         self.assertNotIn("](", article["title"])
 
+    def test_format_e_entry_leads_with_the_source(self):
+        # **Source — [Title](url)** *(date)*, first seen in the 2026-12-13 digest.
+        article = self.by_title["AI for UX: Getting Started with 6 Core Proficiencies"]
+        self.assertEqual(article["parse_format"], "E")
+        self.assertEqual(article["source"], "Nielsen Norman Group")
+        self.assertEqual(article["published_iso"], "2026-12-11")
+        self.assertEqual(article["url"], "https://www.nngroup.com/articles/ai-ux-getting-started/")
+
     def test_heading_drift_maps_to_three_focus_areas(self):
         areas = {a["focus_area"] for a in self.data["articles"]}
         self.assertEqual(
