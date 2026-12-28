@@ -12,6 +12,13 @@ from digest_parser import _parse_date, _split_source_date, load_digest  # noqa: 
 
 POSTS = os.path.join(ROOT, "posts")
 
+# CLAUDE.md's wording for an empty window. Runs sometimes bold it; it is not an entry.
+PLACEHOLDER = "Nothing new from the monitored sources in this window."
+
+
+def _is_placeholder(line: str) -> bool:
+    return line.strip().strip("*_ ").strip() == PLACEHOLDER
+
 
 class ParserTest(unittest.TestCase):
     @classmethod
@@ -24,7 +31,8 @@ class ParserTest(unittest.TestCase):
         for name in os.listdir(POSTS):
             if name.endswith(".md"):
                 with open(os.path.join(POSTS, name), encoding="utf-8") as handle:
-                    raw += sum(1 for line in handle if line.startswith("**"))
+                    raw += sum(1 for line in handle
+                               if line.startswith("**") and not _is_placeholder(line))
         folded = self.data["stats"]["duplicates_folded"]
         self.assertEqual(len(self.data["articles"]) + folded, raw)
 
