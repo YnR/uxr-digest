@@ -9,7 +9,8 @@ If removing repeats leaves a section empty, write "Nothing new from the monitore
 ## Sources
 
 `sources.json` in the repo root is the list. Read it at the start of every run
-and check every entry whose `"monitored"` is `true`, using its `url`. There is
+and check every entry whose `"monitored"` is `true`, using its `feed` when it has
+one (those sites refuse automated page fetches) and its `url` otherwise. There is
 no second list anywhere: add, remove or rename a source by editing that file, so
 the digest, the reader app in `reader/`, and anything else built on this repo all
 move together.

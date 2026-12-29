@@ -146,6 +146,7 @@ despite the name, is the separate business of fetching one article's own page.
 | `id` | stable short key, safe to reference from other tools |
 | `name` | what posts should call the source, and what the reader groups by |
 | `url` | the page the digest checks; `null` when the source has no stable one |
+| `feed` | optional: an RSS or JSON feed the digest reads instead of `url`, for sites that refuse automated page fetches |
 | `monitored` | `true` if the scheduled task should check it every run |
 | `domains` | hosts belonging to the source, used to fold bylined credits |
 | `aliases` | other names posts have used for it |

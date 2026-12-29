@@ -22,6 +22,7 @@
       "id": "measuringu",
       "name": "MeasuringU",
       "url": "https://measuringu.com/blog/",
+      "feed": "https://measuringu.com/wp-json/wp/v2/posts?per_page=20&_fields=date,link,title,excerpt",
       "monitored": true,
       "domains": ["measuringu.com"],
       "aliases": ["Measuring U"]
@@ -30,6 +31,7 @@
       "id": "ux-collective",
       "name": "UX Collective",
       "url": "https://uxdesign.cc/",
+      "feed": "https://uxdesign.cc/feed",
       "monitored": true,
       "domains": ["uxdesign.cc", "newsletter.uxdesign.cc"],
       "aliases": ["UX Collective Newsletter"]
@@ -62,6 +64,7 @@
       "id": "dense-discovery",
       "name": "Dense Discovery",
       "url": "https://www.densediscovery.com/",
+      "feed": "https://www.densediscovery.com/feed/",
       "monitored": true,
       "domains": ["densediscovery.com"],
       "aliases": []
@@ -77,7 +80,7 @@
     {
       "id": "quant-ux",
       "name": "Quantitative UX Research Blog",
-      "url": "https://www.quantuxblog.com/",
+      "url": "https://quantuxblog.com/",
       "monitored": true,
       "domains": ["quantuxblog.com"],
       "aliases": [
